@@ -5,9 +5,66 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sistema de Gestión del Asilo</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/Estilos.css') }}">
 </head>
 <body>
-    <h1>Sistema de Gestión del Asilo</h1>
-    <p>Bienvenido al sistema de administración de residentes.</p>
+
+    <aside class="menu">
+        <h2>Sistema Asilo</h2>
+
+        <nav>
+            <a href="/" class="activo">Inicio</a>
+            <a href="/residentes">Residentes</a>
+            <a href="#">Medicamentos</a>
+            <a href="#">Visitas</a>
+            <a href="#">Inventario</a>
+            <a href="#">Donaciones</a>
+            <a href="#">Usuarios</a>
+            <a href="/logout">Cerrar sesión</a>
+        </nav>
+    </aside>
+
+    <main class="contenido">
+
+        <header>
+            <h1>Panel principal</h1>
+            <p>Bienvenido, {{ session["usuario"] }}.</p>
+        </header>
+
+        <section class="tarjetas">
+
+            <div class="tarjeta">
+                <h3>Residentes</h3>
+                <h2>{{ total_residentes }}</h2>
+                <p>Residentes registrados</p>
+            </div>
+
+            <div class="tarjeta">
+                <h3>Medicamentos</h3>
+                <h2>0</h2>
+                <p>Medicamentos registrados</p>
+            </div>
+
+            <div class="tarjeta">
+                <h3>Visitas</h3>
+                <h2>0</h2>
+                <p>Visitas registradas</p>
+            </div>
+
+            <div class="tarjeta">
+                <h3>Inventario</h3>
+                <h2>0</h2>
+                <p>Productos registrados</p>
+            </div>
+
+        </section>
+
+        <section class="actividad">
+            <h2>Actividad reciente</h2>
+            <p>No hay registros recientes.</p>
+        </section>
+
+    </main>
+
 </body>
 </html>

@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrar residente</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/Estilos.css') }}">
+</head>
+<body>
+
+    <aside class="menu">
+        <h2>Sistema Asilo</h2>
+
+        <nav>
+            <a href="/">Inicio</a>
+            <a href="/residentes" class="activo">Residentes</a>
+            <a href="#">Medicamentos</a>
+            <a href="#">Visitas</a>
+            <a href="#">Inventario</a>
+            <a href="#">Donaciones</a>
+            <a href="#">Usuarios</a>
+            <a href="/logout">Cerrar sesión</a>
+        </nav>
+    </aside>
+
+    <main class="contenido">
+
+        <header>
+            <h1>Registrar residente</h1>
+            <p>Ingresa los datos del nuevo residente.</p>
+        </header>
+
+        <section class="formulario">
+
+            <form method="POST">
+
+                <label>Nombre completo</label>
+                <input type="text" name="nombre" required>
+
+                <label>Edad</label>
+                <input type="number" name="edad" min="18" max="120" required>
+
+                <label>Sexo</label>
+                <select name="sexo" required>
+                    <option value="">Seleccionar</option>
+                    <option value="Masculino">Masculino</option>
+                    <option value="Femenino">Femenino</option>
+                    <option value="Otro">Otro</option>
+                </select>
+
+                <label>Fecha de ingreso</label>
+                <input type="date" name="fecha_ingreso" required>
+
+                <label>Estado de salud</label>
+                <textarea name="estado_salud" rows="4"></textarea>
+
+                {% if error %}
+                    <p class="error">{{ error }}</p>
+                {% endif %}
+
+                <button type="submit" class="boton">
+                    Guardar residente
+                </button>
+
+                <a href="/residentes" class="boton cancelar">
+                    Cancelar
+                </a>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

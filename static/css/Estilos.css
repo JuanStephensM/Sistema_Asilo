@@ -1,0 +1,257 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f1f5f9;
+    color: #183249;
+}
+
+.menu {
+    width: 240px;
+    height: 100vh;
+    background-color: #183249;
+    color: white;
+    position: fixed;
+    padding: 25px 15px;
+}
+
+.menu h2 {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.menu a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 15px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+}
+
+.menu a:hover,
+.menu .activo {
+    background-color: #315673;
+}
+
+.contenido {
+    margin-left: 240px;
+    padding: 35px;
+}
+
+header {
+    margin-bottom: 30px;
+}
+
+header h1 {
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #64748b;
+}
+
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.tarjeta {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #00000015;
+    border-top: 4px solid #315673;
+}
+
+.tarjeta h2 {
+    font-size: 36px;
+    margin: 15px 0;
+}
+
+.tarjeta p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.actividad {
+    background-color: white;
+    margin-top: 30px;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #00000015;
+}
+
+.actividad h2 {
+    margin-bottom: 20px;
+}
+
+.actividad p {
+    color: #64748b;
+}
+
+
+.pagina-login {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #183249;
+}
+
+.login {
+    background-color: white;
+    width: 380px;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px #00000030;
+}
+
+.login h1 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.login p {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.login label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.login input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.login button {
+    width: 100%;
+    padding: 14px;
+    background-color: #183249;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.login button:hover {
+    background-color: #315673;
+}
+
+.login .error {
+    color: red;
+}
+
+
+.boton {
+    display: inline-block;
+    background-color: #183249;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.boton:hover {
+    background-color: #315673;
+}
+
+.cancelar {
+    background-color: #64748b;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th {
+    background-color: #183249;
+    color: white;
+    padding: 12px;
+    text-align: left;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #dddddd;
+}
+
+tr:hover {
+    background-color: #f1f5f9;
+}
+
+.formulario {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 650px;
+    box-shadow: 0 2px 8px #00000015;
+}
+
+.formulario label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.formulario input,
+.formulario select,
+.formulario textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+}
+
+.formulario .error {
+    color: red;
+    margin-bottom: 15px;
+}
+
+
+.editar {
+    background-color: #2563eb;
+    padding: 8px 12px;
+}
+
+.editar:hover {
+    background-color: #1d4ed8;
+}
+
+.eliminar {
+    background-color: #dc2626;
+    padding: 8px 12px;
+}
+
+.eliminar:hover {
+    background-color: #b91c1c;
+}
+
+.actividad .error {
+    color: red;
+    margin-bottom: 15px;
+}

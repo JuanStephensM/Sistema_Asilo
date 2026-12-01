@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Residentes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/Estilos.css') }}">
+</head>
+<body>
+
+    <aside class="menu">
+        <h2>Sistema Asilo</h2>
+
+        <nav>
+            <a href="/">Inicio</a>
+            <a href="/residentes" class="activo">Residentes</a>
+            <a href="#">Medicamentos</a>
+            <a href="#">Visitas</a>
+            <a href="#">Inventario</a>
+            <a href="#">Donaciones</a>
+            <a href="#">Usuarios</a>
+            <a href="/logout">Cerrar sesión</a>
+        </nav>
+    </aside>
+
+    <main class="contenido">
+
+        <header>
+            <h1>Residentes</h1>
+            <p>Administración de residentes del asilo.</p>
+        </header>
+
+        <a href="/residentes/registrar" class="boton">
+            + Nuevo residente
+        </a>
+
+        <section class="actividad">
+
+            <h2>Residentes registrados</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Edad</th>
+                        <th>Sexo</th>
+                        <th>Fecha de ingreso</th>
+                        <th>Estado de salud</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for residente in residentes %}
+                    <tr>
+                        <td>{{ residente["id"] }}</td>
+                        <td>{{ residente["nombre"] }}</td>
+                        <td>{{ residente["edad"] }}</td>
+                        <td>{{ residente["sexo"] }}</td>
+                        <td>{{ residente["fecha_ingreso"] }}</td>
+                        <td>{{ residente["estado_salud"] }}</td>
+
+<td>
+    <a href="/residentes/editar/{{ residente['id'] }}"
+        class="boton editar">
+        Editar
+    </a>
+
+    <form method="POST"
+        action="/residentes/eliminar/{{ residente['id'] }}"
+        style="display: inline;"
+        onsubmit="return confirm('¿Seguro que deseas eliminar este residente?')">
+
+        <button type="submit" class="boton eliminar">
+            Eliminar
+        </button>
+
+    </form>
+</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7">
+                            No hay residentes registrados.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% if error %}
+                <p class="error">{{ error }}</p>
+            {% endif %}
+        </section>
+
+    </main>
+
+</body>
+</html>
