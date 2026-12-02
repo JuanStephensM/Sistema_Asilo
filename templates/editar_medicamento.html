@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar medicamento</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/Estilos.css') }}">
+</head>
+<body>
+
+    <aside class="menu">
+        <h2>Sistema Asilo</h2>
+
+        <nav>
+            <a href="/">Inicio</a>
+            <a href="/residentes">Residentes</a>
+            <a href="/medicamentos" class="activo">Medicamentos</a>
+            <a href="/visitas">Visitas</a>
+            <a href="/inventario">Inventario</a>
+            <a href="/donaciones">Donaciones</a>
+            {% if session.get("rol") == "Administrador" %}<a href="/usuarios">Usuarios</a>{% endif %}
+            <a href="/logout">Cerrar sesión</a>
+        </nav>
+    </aside>
+
+    <main class="contenido">
+
+        <header>
+            <h1>Editar medicamento</h1>
+            <p>Modifica los datos del medicamento.</p>
+        </header>
+
+        <section class="formulario">
+
+            <form method="POST">
+
+                <label>Residente</label>
+
+                <select name="residente_id" required>
+
+                    {% for residente in residentes %}
+                    <option value="{{ residente['id'] }}"
+                        {% if residente['id'] == medicamento['residente_id'] %}
+                            selected
+                        {% endif %}>
+
+                        {{ residente['nombre'] }}
+
+                    </option>
+                    {% endfor %}
+
+                </select>
+
+                <label>Nombre del medicamento</label>
+                <input type="text" name="nombre"
+                    value="{{ medicamento['nombre'] }}" required>
+
+                <label>Dosis</label>
+                <input type="text" name="dosis"
+                    value="{{ medicamento['dosis'] }}" required>
+
+                <label>Horario</label>
+                <input type="time" name="horario"
+                    value="{{ medicamento['horario'] }}" required>
+
+                {% if error %}
+                    <p class="error">{{ error }}</p>
+                {% endif %}
+
+                <button type="submit" class="boton">
+                    Guardar cambios
+                </button>
+
+                <a href="/medicamentos" class="boton cancelar">
+                    Cancelar
+                </a>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

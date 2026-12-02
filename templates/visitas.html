@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Visitas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/Estilos.css') }}">
+</head>
+<body>
+
+    <aside class="menu">
+        <h2>Sistema Asilo</h2>
+
+        <nav>
+            <a href="/">Inicio</a>
+            <a href="/residentes">Residentes</a>
+            <a href="/medicamentos">Medicamentos</a>
+            <a href="/visitas" class="activo">Visitas</a>
+            <a href="/inventario">Inventario</a>
+            <a href="/donaciones">Donaciones</a>
+            {% if session.get("rol") == "Administrador" %}<a href="/usuarios">Usuarios</a>{% endif %}
+            <a href="/logout">Cerrar sesión</a>
+        </nav>
+    </aside>
+
+    <main class="contenido">
+
+        <header>
+            <h1>Visitas</h1>
+            <p>Administración de visitas de los residentes.</p>
+        </header>
+
+        <a href="/visitas/registrar" class="boton">
+            + Nueva visita
+        </a>
+
+        <section class="actividad">
+
+            <h2>Visitas registradas</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Residente</th>
+                        <th>Visitante</th>
+                        <th>Fecha</th>
+                        <th>Parentesco</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for visita in visitas %}
+                    <tr>
+                        <td>{{ visita['id'] }}</td>
+                        <td>{{ visita['residente'] }}</td>
+                        <td>{{ visita['visitante'] }}</td>
+                        <td>{{ visita['fecha'] }}</td>
+                        <td>{{ visita['parentesco'] }}</td>
+
+                        <td>
+                            <a href="/visitas/editar/{{ visita['id'] }}"
+                                class="boton editar">
+                                Editar
+                            </a>
+
+                            <form method="POST"
+                                action="/visitas/eliminar/{{ visita['id'] }}"
+                                style="display: inline;"
+                                onsubmit="return confirm('¿Deseas eliminar esta visita?')">
+
+                                <button type="submit" class="boton eliminar">
+                                    Eliminar
+                                </button>
+
+                            </form>
+                        </td>
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="6">
+                            No hay visitas registradas.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

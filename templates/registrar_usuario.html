@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrar usuario</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/Estilos.css') }}">
+</head>
+<body>
+
+    <aside class="menu">
+        <h2>Sistema Asilo</h2>
+
+        <nav>
+            <a href="/">Inicio</a>
+            <a href="/residentes">Residentes</a>
+            <a href="/medicamentos">Medicamentos</a>
+            <a href="/visitas">Visitas</a>
+            <a href="/inventario">Inventario</a>
+            <a href="/donaciones">Donaciones</a>
+            <a href="/usuarios" class="activo">Usuarios</a>
+            <a href="/logout">Cerrar sesión</a>
+        </nav>
+    </aside>
+
+    <main class="contenido">
+
+        <header>
+            <h1>Registrar usuario</h1>
+            <p>Ingresa los datos de la nueva cuenta.</p>
+        </header>
+
+        <section class="formulario">
+
+            <form method="POST">
+
+                <label>Nombre de usuario</label>
+                <input type="text" name="usuario" required>
+
+                <label>Contraseña</label>
+                <input type="password" name="contrasena"
+                    minlength="8" required>
+
+                <label>Confirmar contraseña</label>
+                <input type="password" name="confirmar_contrasena"
+                    minlength="8" required>
+
+                <label>Rol</label>
+                <select name="rol" required>
+
+                    <option value="">Seleccionar rol</option>
+                    <option value="Administrador">Administrador</option>
+                    <option value="Empleado">Empleado</option>
+
+                </select>
+
+                {% if error %}
+                    <p class="error">{{ error }}</p>
+                {% endif %}
+
+                <button type="submit" class="boton">
+                    Guardar usuario
+                </button>
+
+                <a href="/usuarios" class="boton cancelar">
+                    Cancelar
+                </a>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

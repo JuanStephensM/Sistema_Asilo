@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Usuarios</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/Estilos.css') }}">
+</head>
+<body>
+
+    <aside class="menu">
+        <h2>Sistema Asilo</h2>
+
+        <nav>
+            <a href="/">Inicio</a>
+            <a href="/residentes">Residentes</a>
+            <a href="/medicamentos">Medicamentos</a>
+            <a href="/visitas">Visitas</a>
+            <a href="/inventario">Inventario</a>
+            <a href="/donaciones">Donaciones</a>
+            <a href="/usuarios" class="activo">Usuarios</a>
+            <a href="/logout">Cerrar sesión</a>
+        </nav>
+    </aside>
+
+    <main class="contenido">
+
+        <header>
+            <h1>Usuarios</h1>
+            <p>Administración de usuarios y permisos del sistema.</p>
+        </header>
+
+        <a href="/usuarios/registrar" class="boton">
+            + Nuevo usuario
+        </a>
+
+        <section class="actividad">
+
+            <h2>Usuarios registrados</h2>
+
+            {% if error %}
+                <p class="error">{{ error }}</p>
+            {% endif %}
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Usuario</th>
+                        <th>Rol</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for usuario in usuarios %}
+                    <tr>
+                        <td>{{ usuario['id'] }}</td>
+                        <td>{{ usuario['usuario'] }}</td>
+                        <td>{{ usuario['rol'] }}</td>
+
+                        <td>
+                            <a href="/usuarios/editar/{{ usuario['id'] }}"
+                                class="boton editar">
+                                Editar
+                            </a>
+
+                            {% if usuario['usuario'] != session['usuario'] %}
+
+                            <form method="POST"
+                                action="/usuarios/eliminar/{{ usuario['id'] }}"
+                                style="display: inline;"
+                                onsubmit="return confirm('¿Deseas eliminar este usuario?')">
+
+                                <button type="submit" class="boton eliminar">
+                                    Eliminar
+                                </button>
+
+                            </form>
+
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="4">
+                            No hay usuarios registrados.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

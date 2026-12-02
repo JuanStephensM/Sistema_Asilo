@@ -15,11 +15,11 @@
         <nav>
             <a href="/" class="activo">Inicio</a>
             <a href="/residentes">Residentes</a>
-            <a href="#">Medicamentos</a>
-            <a href="#">Visitas</a>
-            <a href="#">Inventario</a>
-            <a href="#">Donaciones</a>
-            <a href="#">Usuarios</a>
+            <a href="/medicamentos">Medicamentos</a>
+            <a href="/visitas">Visitas</a>
+            <a href="/inventario">Inventario</a>
+            <a href="/donaciones">Donaciones</a>
+            {% if session.get("rol") == "Administrador" %}<a href="/usuarios">Usuarios</a>{% endif %}
             <a href="/logout">Cerrar sesión</a>
         </nav>
     </aside>
@@ -39,22 +39,28 @@
                 <p>Residentes registrados</p>
             </div>
 
-            <div class="tarjeta">
+           <div class="tarjeta">
                 <h3>Medicamentos</h3>
-                <h2>0</h2>
+                <h2>{{ total_medicamentos }}</h2>
                 <p>Medicamentos registrados</p>
-            </div>
+           </div>
 
             <div class="tarjeta">
-                <h3>Visitas</h3>
-                <h2>0</h2>
-                <p>Visitas registradas</p>
+                 <h3>Visitas</h3>
+                 <h2>{{ total_visitas }}</h2>
+                 <p>Visitas registradas</p>
             </div>
 
             <div class="tarjeta">
                 <h3>Inventario</h3>
-                <h2>0</h2>
+                <h2>{{ total_productos }}</h2>
                 <p>Productos registrados</p>
+            </div>
+
+            <div class="tarjeta">
+                 <h3>Donaciones</h3>
+                 <h2>{{ total_donaciones }}</h2>
+                 <p>Donaciones registradas</p>
             </div>
 
         </section>

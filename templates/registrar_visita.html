@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrar visita</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/Estilos.css') }}">
+</head>
+<body>
+
+    <aside class="menu">
+        <h2>Sistema Asilo</h2>
+
+        <nav>
+            <a href="/">Inicio</a>
+            <a href="/residentes">Residentes</a>
+            <a href="/medicamentos">Medicamentos</a>
+            <a href="/visitas" class="activo">Visitas</a>
+            <a href="/inventario">Inventario</a>
+            <a href="/donaciones">Donaciones</a>
+            {% if session.get("rol") == "Administrador" %}<a href="/usuarios">Usuarios</a>{% endif %}
+            <a href="/logout">Cerrar sesión</a>
+        </nav>
+    </aside>
+
+    <main class="contenido">
+
+        <header>
+            <h1>Registrar visita</h1>
+            <p>Ingresa los datos de la nueva visita.</p>
+        </header>
+
+        <section class="formulario">
+
+            <form method="POST">
+
+                <label>Residente</label>
+
+                <select name="residente_id" required>
+
+                    <option value="">Seleccionar residente</option>
+
+                    {% for residente in residentes %}
+                    <option value="{{ residente['id'] }}">
+                        {{ residente['nombre'] }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+
+                <label>Nombre del visitante</label>
+                <input type="text" name="visitante" required>
+
+                <label>Fecha de visita</label>
+                <input type="date" name="fecha" required>
+
+                <label>Parentesco</label>
+                <input type="text" name="parentesco" required>
+
+                {% if error %}
+                    <p class="error">{{ error }}</p>
+                {% endif %}
+
+                <button type="submit" class="boton">
+                    Guardar visita
+                </button>
+
+                <a href="/visitas" class="boton cancelar">
+                    Cancelar
+                </a>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

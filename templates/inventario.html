@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Inventario</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/Estilos.css') }}">
+</head>
+<body>
+
+    <aside class="menu">
+        <h2>Sistema Asilo</h2>
+
+        <nav>
+            <a href="/">Inicio</a>
+            <a href="/residentes">Residentes</a>
+            <a href="/medicamentos">Medicamentos</a>
+            <a href="/visitas">Visitas</a>
+            <a href="/inventario" class="activo">Inventario</a>
+            <a href="/donaciones">Donaciones</a>
+            {% if session.get("rol") == "Administrador" %}<a href="/usuarios">Usuarios</a>{% endif %}
+            <a href="/logout">Cerrar sesión</a>
+        </nav>
+    </aside>
+
+    <main class="contenido">
+
+        <header>
+            <h1>Inventario</h1>
+            <p>Administración de productos y materiales del asilo.</p>
+        </header>
+
+        <a href="/inventario/registrar" class="boton">
+            + Nuevo producto
+        </a>
+
+        <section class="actividad">
+
+            <h2>Productos registrados</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Producto</th>
+                        <th>Cantidad</th>
+                        <th>Categoría</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for producto in productos %}
+                    <tr>
+                        <td>{{ producto['id'] }}</td>
+                        <td>{{ producto['producto'] }}</td>
+                        <td>{{ producto['cantidad'] }}</td>
+                        <td>{{ producto['categoria'] }}</td>
+
+                        <td>
+                            <a href="/inventario/editar/{{ producto['id'] }}"
+                                class="boton editar">
+                                Editar
+                            </a>
+
+                            <form method="POST"
+                                action="/inventario/eliminar/{{ producto['id'] }}"
+                                style="display: inline;"
+                                onsubmit="return confirm('¿Deseas eliminar este producto?')">
+
+                                <button type="submit" class="boton eliminar">
+                                    Eliminar
+                                </button>
+
+                            </form>
+                        </td>
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="5">
+                            No hay productos registrados.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
